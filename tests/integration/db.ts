@@ -1,4 +1,4 @@
-import { prisma } from '../../server/utils/prisma'
+import { prisma } from '../../src/db.js'
 
 /** Integration tests wipe data, so they only run against a database whose name ends in `_test`. */
 export function assertTestDatabase(): void {

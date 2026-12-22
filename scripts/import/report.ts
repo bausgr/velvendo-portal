@@ -1,5 +1,5 @@
-import { LOCALES } from '../../shared/locales'
-import type { LegacySite } from './parse'
+import { LOCALES } from '../../src/shared/locales.js'
+import type { LegacySite } from './parse.js'
 
 const list = (items: string[]) => (items.length ? items.map(i => `- ${i}`).join('\n') : '- none')
 

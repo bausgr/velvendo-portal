@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest'
-import { prisma, resetDb } from './db'
+import { prisma, resetDb } from './db.js'
 
 describe('schema', () => {
   beforeEach(resetDb)

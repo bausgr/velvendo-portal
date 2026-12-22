@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { parentOf, slugOf } from '../../scripts/import/tree'
+import { parentOf, slugOf } from '../../scripts/import/tree.js'
 
 const all = new Set(['politismos', 'politismos-grammata', 'pol-grammata-kleanthis', 'fisi', 'fisi-faraggi', 'fisi-faraggi-fyta_dentra', 'ktiria', 'ktiria-gymnasio'])
 

@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { LOCALES, type Locale } from '../../shared/locales'
+import { LOCALES, type Locale } from '../shared/locales.js'
 
 const schema = z.object({
   locale: z.enum(LOCALES),

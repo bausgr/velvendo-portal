@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { cleanBody, extractBody, extractMenu } from '../../scripts/import/html'
+import { cleanBody, extractBody, extractMenu } from '../../scripts/import/html.js'
 
 describe('cleanBody', () => {
   it('keeps only p, br and strong, without attributes', () => {

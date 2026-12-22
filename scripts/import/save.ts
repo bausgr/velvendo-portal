@@ -1,11 +1,11 @@
 import { readFile } from 'node:fs/promises'
 import { join } from 'node:path'
-import { prisma } from '../../server/utils/prisma'
-import { LOCALES } from '../../shared/locales'
-import { LOGO_FILE } from '../../shared/types'
-import { imageSize } from './images'
-import type { LegacySite } from './parse'
-import type { Store } from './storage'
+import { prisma } from '../../src/db.js'
+import { LOCALES } from '../../src/shared/locales.js'
+import { LOGO_FILE } from '../../src/shared/types.js'
+import { imageSize } from './images.js'
+import type { LegacySite } from './parse.js'
+import type { Store } from './storage.js'
 
 export interface SaveResult {
   pages: number
@@ -23,7 +23,7 @@ export async function saveSite(site: LegacySite, root: string, store: Store): Pr
   const known = new Map((await prisma.image.findMany()).map(i => [i.fileName, i.url]))
 
   // Files first: uploads are slow and must not sit inside the database transaction
-  const images = []
+  const images: { fileName: string; url: string; width: number; height: number }[] = []
   for (const { fileName, path } of sources) {
     const stored = known.get(fileName)
     const url = stored?.startsWith('https://') ? stored : await store(path, fileName)

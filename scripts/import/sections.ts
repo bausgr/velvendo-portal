@@ -1,4 +1,4 @@
-import type { Locale } from '../../shared/locales'
+import type { Locale } from '../../src/shared/locales.js'
 
 /** Section names, hand-checked: some old ones mix Greek and Latin letters. Key order is menu order. */
 export const SECTION_TITLES: Record<string, Record<Locale, string>> = {

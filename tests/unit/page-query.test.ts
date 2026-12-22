@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { parsePageQuery } from '../../server/validators/page-query'
+import { parsePageQuery } from '../../src/validators/page-query.js'
 
 describe('parsePageQuery', () => {
   it('splits a valid path, digits and underscores included', () => {

@@ -1,12 +1,9 @@
 node_modules
 dist
-.nuxt
-.output
 .env
 .env.*
 !.env.example
 .vercel
-generated
 public/photos/
 design/mockups/
 import-report.md
@@ -18,3 +15,7 @@ test-results/
 *.log
 # mockup generator holds texts from the old site
 design/
+dist
+public/css/
+public/js/
+src/generated/

@@ -1,9 +1,9 @@
 import { readdirSync, readFileSync } from 'node:fs'
 import { join, posix } from 'node:path'
-import { LOCALES, type Locale } from '../../shared/locales'
-import { cleanBody, extractBody, extractMenu } from './html'
-import { SECTION_TITLES } from './sections'
-import { parentOf, slugOf } from './tree'
+import { LOCALES, type Locale } from '../../src/shared/locales.js'
+import { cleanBody, extractBody, extractMenu } from './html.js'
+import { SECTION_TITLES } from './sections.js'
+import { parentOf, slugOf } from './tree.js'
 
 export interface LegacyPage {
   name: string

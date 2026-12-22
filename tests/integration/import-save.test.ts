@@ -2,10 +2,10 @@ import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest'
-import type { LegacyPage, LegacySite } from '../../scripts/import/parse'
-import { saveSite } from '../../scripts/import/save'
-import { localStore, type Store } from '../../scripts/import/storage'
-import { prisma, resetDb } from './db'
+import type { LegacyPage, LegacySite } from '../../scripts/import/parse.js'
+import { saveSite } from '../../scripts/import/save.js'
+import { localStore, type Store } from '../../scripts/import/storage.js'
+import { prisma, resetDb } from './db.js'
 
 const texts = (v: string) => ({ el: v, en: v, fr: v, de: v })
 const page = (name: string, extra: Partial<LegacyPage> = {}): LegacyPage => ({

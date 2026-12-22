@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it } from 'vitest'
-import { getPage } from '../../server/services/content'
-import { prisma, resetDb } from './db'
+import { getPage } from '../../src/services/content.js'
+import { prisma, resetDb } from './db.js'
 
 interface Seed { slug: string; parentId?: string; sortOrder?: number; isVisible?: boolean; el: string; en?: string; body?: string }
 

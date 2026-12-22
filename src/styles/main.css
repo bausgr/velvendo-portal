@@ -1,0 +1,19 @@
+@import "tailwindcss" source(none);
+@source "../views";
+@source "../assets";
+
+@theme {
+  --color-slate-velv: #48586b;
+  --color-slate-deep: #3b4959;
+  --color-teal-velv: #74b5b1;
+  --color-mist: #86a5ab;
+  --color-cream: #e7e3c4;
+  --color-cream-light: #f1eedc;
+  --color-ink: #46453f;
+  --color-title: #3f626d;
+  --font-sans: "Alegreya", serif;
+}
+
+body { @apply bg-slate-velv font-sans text-ink; }
+a:focus-visible, button:focus-visible { @apply outline-3 outline-offset-2 outline-amber-400; }
+.page-body p + p { @apply mt-3; }

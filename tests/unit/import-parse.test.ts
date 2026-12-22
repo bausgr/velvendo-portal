@@ -2,8 +2,8 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
-import { imageSize } from '../../scripts/import/images'
-import { parseSite, type LegacySite } from '../../scripts/import/parse'
+import { imageSize } from '../../scripts/import/images.js'
+import { parseSite, type LegacySite } from '../../scripts/import/parse.js'
 
 /** Smallest buffers that carry a size: a JPEG start-of-frame and a GIF header. */
 const jpeg = (w: number, h: number) => Buffer.from([0xff, 0xd8, 0xff, 0xc0, 0, 11, 8, h >> 8, h & 255, w >> 8, w & 255, 1, 1, 0x11, 0])
