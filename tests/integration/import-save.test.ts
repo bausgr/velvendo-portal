@@ -31,6 +31,7 @@ beforeAll(() => {
   root = mkdtempSync(join(tmpdir(), 'legacy-'))
   mkdirSync(join(root, 'images/velvendo'), { recursive: true })
   for (const f of ['1 .JPG', '2.jpg']) writeFileSync(join(root, 'images/velvendo', f), jpeg)
+  writeFileSync(join(root, 'images/logo_1st_screen.gif'), Buffer.from('GIF89a\xaf\x03\xcb\x00', 'latin1'))
 })
 afterAll(() => rmSync(root, { recursive: true, force: true }))
 beforeEach(async () => {
@@ -52,13 +53,13 @@ describe('saveSite', () => {
     const first = await counts()
     await saveSite(full(), root, store)
     expect(await counts()).toEqual(first)
-    expect(uploaded).toEqual(['1 .JPG', '2.jpg'])
+    expect(uploaded).toEqual(['1 .JPG', '2.jpg', 'logo_1st_screen.gif'])
   })
 
   it('unlinks a removed photo and deletes a removed page', async () => {
     await saveSite(full(), root, store)
     await saveSite(site([page('a'), page('a-b', { parent: 'a', slug: 'b', images: ['2.jpg'] })]), root, store)
-    expect(await counts()).toEqual([2, 8, 1, 1])
+    expect(await counts()).toEqual([2, 8, 2, 1])
   })
 })
 
