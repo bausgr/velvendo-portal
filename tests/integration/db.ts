@@ -1,8 +1,7 @@
-import { prisma } from '../../src/db.js'
+import { connectionString, prisma } from '../../src/db.js'
 
 /** Integration tests wipe data, so they only run against a database whose name ends in `_test`. */
-export function assertTestDatabase(): void {
-  const url = process.env.DATABASE_URL
+export function assertTestDatabase(url = connectionString): void {
   if (!url) throw new Error('DATABASE_URL is not set. Point .env.test at a disposable local database.')
   const dbName = new URL(url).pathname.slice(1)
   if (!dbName.endsWith('_test')) {

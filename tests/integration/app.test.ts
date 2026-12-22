@@ -20,6 +20,8 @@ beforeAll(async () => {
   const gorge = await add('faraggi', nature)
   const falls = await add('katarraktes', gorge, { title: 'Falls <"&>', body: '<p><strong>water</strong></p>' })
   await add('hidden', gorge, { isVisible: false })
+  const banner = await prisma.image.create({ data: { fileName: 'banner.gif', url: '/photos/banner.gif', width: 589, height: 666 } })
+  await prisma.pageImage.create({ data: { pageId: nature, imageId: banner.id, position: 0 } })
   for (const [position, fileName] of ['a.jpg', 'b.jpg'].entries()) {
     const image = await prisma.image.create({ data: { fileName, url: `/photos/${fileName}`, width: 300, height: 400 } })
     await prisma.pageImage.create({ data: { pageId: falls, imageId: image.id, position } })
@@ -51,6 +53,10 @@ describe('pages', () => {
     expect(res.text).toContain('<meta property="og:title" content="Falls &lt;&quot;&amp;&gt;">')
     expect(res.text).toContain('<meta property="og:description" content="water">')
     expect((await get('/el/fisi')).text).toContain('<meta name="description" content="Φύση">')
+  })
+
+  it('names the section banner for screen readers', async () => {
+    expect((await get('/el/fisi')).text).toContain('src="/photos/banner.gif" width="589" height="666" alt="Φύση"')
   })
 
   it('keeps the page when switching language and marks the address for search engines', async () => {

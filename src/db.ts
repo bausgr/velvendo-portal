@@ -1,10 +1,12 @@
 import { PrismaPg } from '@prisma/adapter-pg'
 import { PrismaClient } from './generated/prisma/client.js'
 
+/** Pooled where the host provides it. */
+export const connectionString = process.env.DATABASE_URL_POOLED || process.env.DATABASE_URL
+
 const globalForPrisma = globalThis as unknown as { prisma?: PrismaClient }
 
 function createClient(): PrismaClient {
-  const connectionString = process.env.DATABASE_URL_POOLED || process.env.DATABASE_URL
   if (!connectionString) throw new Error('DATABASE_URL is not set')
   return new PrismaClient({ adapter: new PrismaPg({ connectionString }) })
 }

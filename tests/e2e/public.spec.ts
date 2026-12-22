@@ -28,6 +28,14 @@ test('a hidden page is 404', async ({ page }) => {
   expect(response?.status()).toBe(404)
 })
 
+test('keyboard focus is dark on the light columns', async ({ page }) => {
+  await page.goto(item)
+  await page.getByRole('button', { name: 'Επόμενη φωτογραφία' }).focus()
+  await page.keyboard.press('Shift+Tab')
+  await page.keyboard.press('Tab')
+  await expect(page.getByRole('button', { name: 'Επόμενη φωτογραφία' })).toHaveCSS('outline-color', 'rgb(59, 73, 89)')
+})
+
 for (const path of ['/', '/el/politismos', item]) {
   test(`${path} has no accessibility violations and no errors`, async ({ page }) => {
     const errors: string[] = []

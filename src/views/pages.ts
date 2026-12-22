@@ -20,7 +20,7 @@ ${LOCALES.map(l => html`<link rel="alternate" hreflang="${l}" href="${siteUrl}/$
     : undefined
 
   const body = html`<div class="mx-auto max-w-[1000px]">
-<a href="#content" class="sr-only focus:not-sr-only focus:block focus:bg-white focus:p-3">${t.skip}</a>
+<a href="#content" class="sr-only focus:not-sr-only focus:block focus:bg-white focus:p-3 on-light">${t.skip}</a>
 <header class="flex flex-col lg:flex-row lg:items-start">
 <a href="/" class="w-full max-w-[393px] shrink-0">${wordmark(logo)}<span class="sr-only">, ${t.home}</span></a>
 <div class="min-w-0 flex-1 text-white">
@@ -31,11 +31,11 @@ ${sectionNav(locale, view.sections)}
 <div class="md:grid md:grid-cols-[200px_150px_minmax(0,1fr)] lg:grid-cols-[254px_150px_minmax(0,1fr)]">
 ${groupMenu(locale, view.groups)}
 ${itemMenu(locale, view.items)}
-<main id="content" class="flex min-h-[666px] bg-cream">
+<main id="content" class="on-light flex min-h-[666px] bg-cream">
 <article class="min-w-0 flex-1 ${!isSection && 'px-4 py-6 lg:px-8 lg:pt-10'}">
 <h1 class="${isSection ? 'sr-only' : 'mb-3 text-3xl font-medium text-title'}">${view.title}</h1>
 ${isSection
-  ? banner && html`<img src="${banner.url}" width="${banner.width}" height="${banner.height}" alt="" class="mx-auto h-auto w-full max-w-[589px]">`
+  ? banner && html`<img src="${banner.url}" width="${banner.width}" height="${banner.height}" alt="${view.title}" class="mx-auto h-auto w-full max-w-[589px]">`
   : photoViewer(locale, view.images, view.title)}
 ${view.body && html`<div class="page-body mx-auto mt-4 max-w-prose text-lg leading-7 ${isSection && 'px-4 pb-6'}">${raw(view.body)}</div>`}
 </article>

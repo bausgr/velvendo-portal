@@ -16,4 +16,6 @@
 
 body { @apply bg-slate-velv font-sans text-ink; }
 a:focus-visible, button:focus-visible { @apply outline-3 outline-offset-2 outline-amber-400; }
+/* The amber ring is for the slate areas; light ones need a dark ring to be seen */
+.on-light:focus-visible, .on-light :focus-visible { @apply outline-slate-deep; }
 .page-body p + p { @apply mt-3; }

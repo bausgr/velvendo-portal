@@ -1,8 +1,7 @@
 import { defineConfig } from '@playwright/test'
-import { config } from 'dotenv'
 
 // The browser tests use the test database, which they empty and refill
-config({ path: '.env.test', quiet: true })
+import './tests/setup-env.js'
 
 export default defineConfig({
   testDir: 'tests/e2e',

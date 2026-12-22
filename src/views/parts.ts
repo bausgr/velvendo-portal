@@ -46,7 +46,7 @@ ${groups.map(g => html`<li><a href="/${locale}/${g.path}" ${g.current ? raw('ari
 
 /** The light middle column; hidden on phones when it has nothing. */
 export function itemMenu(locale: Locale, items: NavItem[]) {
-  return html`<nav aria-label="${STRINGS[locale].items}" class="bg-cream-light px-1 py-2 md:pt-8 ${!items.length && 'hidden md:block'}">
+  return html`<nav aria-label="${STRINGS[locale].items}" class="on-light bg-cream-light px-1 py-2 md:pt-8 ${!items.length && 'hidden md:block'}">
 <ul class="flex flex-wrap gap-x-1 tracking-wide md:block">
 ${items.map(i => html`<li class="border-slate-deep/40 md:border-b"><a href="/${locale}/${i.path}" ${i.current ? raw('aria-current="page"') : ''} class="flex min-h-11 items-center rounded px-2 py-2 ${i.current ? 'bg-white font-bold' : 'hover:underline'}">${i.title}</a></li>`)}
 </ul>

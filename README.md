@@ -13,6 +13,7 @@ disposable database whose name ends in `_test`.
 ```powershell
 npm install
 npx prisma migrate deploy
+$env:PRISMA_ENV = 'test'; npx prisma migrate deploy; Remove-Item Env:PRISMA_ENV   # test database
 npm run import -- "C:\path\to\old-site"
 npm run build
 npm start
