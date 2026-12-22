@@ -11,6 +11,16 @@ describe('cleanBody', () => {
 
 describe('extractBody', () => {
   it('returns the text block', () => expect(extractBody('<div class="txt"> <p>hi</p> </div><p>x</p>').trim()).toBe('<p>hi</p>'))
+  it('joins every text block whatever its attributes, dropping repeats and empty ones', () => {
+    const page = `<div id="txt1" class="txt"> one </div>
+      <div style="display:none"; class="txt" id="txt2">two<br /></div>
+      <div class="txt" id="txt3" style="display:none"> two<br /> </div>
+      <div class="txt" id="txt4" style="display:">&nbsp;</div>`
+    expect(cleanBody(extractBody(page))).toBe('<p> one </p> <p>two<br></p>')
+  })
+  it('does not nest paragraphs when blocks already have them', () => {
+    expect(cleanBody(extractBody('<div class="txt"><p>a</p></div><div id="t" class="txt">b</div>'))).toBe('<p>a</p> <p>b</p>')
+  })
   it('is empty without a text block', () => expect(extractBody('<p>x</p>')).toBe(''))
 })
 

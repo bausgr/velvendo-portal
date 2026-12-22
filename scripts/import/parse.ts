@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync } from 'node:fs'
 import { join, posix } from 'node:path'
 import { LOCALES, type Locale } from '../../src/shared/locales.js'
-import { cleanBody, extractBody, extractMenu } from './html.js'
+import { cleanBody, extractBody, extractMenu, hasTextBlock } from './html.js'
 import { SECTION_TITLES } from './sections.js'
 import { parentOf, slugOf } from './tree.js'
 
@@ -105,7 +105,12 @@ export async function parseSite(root: string): Promise<LegacySite> {
       slug: slugOf(name, parent),
       order: order.get(name) ?? 0,
       titles: Object.fromEntries(LOCALES.map(l => [l, titleIn(l)])) as Record<Locale, string>,
-      bodies: Object.fromEntries(LOCALES.map(l => [l, cleanBody(extractBody(html.get(`${l}/${name}`)!))])) as Record<Locale, string>,
+      bodies: Object.fromEntries(LOCALES.map(l => {
+        const source = html.get(`${l}/${name}`)!
+        const body = cleanBody(extractBody(source))
+        if (!body && hasTextBlock(source)) warnings.push(`${l}/${name}: text block without text`)
+        return [l, body]
+      })) as Record<Locale, string>,
       images: [...images],
       visible: false,
     }

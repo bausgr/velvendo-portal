@@ -31,7 +31,7 @@ beforeAll(async () => {
     writeFileSync(join(root, lang, 'ktiria.html'), page('ktiria', '<img src="../images/velvendo/ktiria-banner.gif">'))
     writeFileSync(join(root, lang, 'ktiria-a.html'), page('ktiria-a', photo('1 .JPG', ['velvendo/1 .JPG', 'velvendo/95.JPG', 'sample_image.gif', 'velvendo/gone.jpg'])))
     writeFileSync(join(root, lang, 'ktiria-b.html'), page('ktiria-b', lang === 'gr' ? '<div class="txt">κείμενο</div>' : ''))
-    writeFileSync(join(root, lang, 'ktiria-c.html'), page('ktiria-c', photo('../sample_image.gif')))
+    writeFileSync(join(root, lang, 'ktiria-c.html'), page('ktiria-c', photo('../sample_image.gif') + (lang === 'gr' ? '<div class="txt">&nbsp;</div>' : '')))
   }
   site = await parseSite(root)
 })
@@ -54,5 +54,9 @@ describe('parseSite', () => {
 describe('imageSize', () => {
   it('reads JPEG and GIF sizes', () => {
     expect([imageSize(jpeg(300, 400)), imageSize(gif(589, 666))]).toEqual([{ width: 300, height: 400 }, { width: 589, height: 666 }])
+  })
+  it('warns about a page whose text block came out empty', () => {
+    expect(site.warnings).toContain('el/ktiria-c: text block without text')
+    expect(site.warnings).not.toContain('el/ktiria-b: text block without text')
   })
 })

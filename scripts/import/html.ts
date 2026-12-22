@@ -11,7 +11,7 @@ export function decodeEntities(text: string): string {
 
 const stripComments = (html: string) => html.replace(/<!--[\s\S]*?-->/g, '')
 
-/** Reduces the old markup to bare p, br and strong. Everything it returns is safe for v-html. */
+/** Reduces the old markup to bare p, br and strong. Everything it returns is safe to put into a page unescaped. */
 export function cleanBody(html: string): string {
   const out = stripComments(html)
     .replace(/<(script|style)\b[\s\S]*?<\/\1\s*>/gi, '')
@@ -27,8 +27,23 @@ export function cleanBody(html: string): string {
   return out.replace(/<[^>]*>|&nbsp;|\s/g, '') === '' ? '' : out
 }
 
+const TEXT_BLOCK = /<div\b[^>]*\bclass="txt"[^>]*>([\s\S]*?)<\/div>/gi
+
+export const hasTextBlock = (page: string) => stripComments(page).search(TEXT_BLOCK) >= 0
+
+/**
+ * The page's text. Some old pages have several blocks, one shown per photo: they are joined in
+ * document order, without repeats or empty ones.
+ */
 export function extractBody(page: string): string {
-  return stripComments(page).match(/<div class="txt">([\s\S]*?)<\/div>/i)?.[1] ?? ''
+  const blocks = new Map<string, string>()
+  for (const match of stripComments(page).matchAll(TEXT_BLOCK)) {
+    const text = cleanBody(match[1]!).replace(/<[^>]*>|\s/g, '')
+    if (text && !blocks.has(text)) blocks.set(text, match[1]!)
+  }
+  const unique = [...blocks.values()]
+  if (unique.length < 2) return unique[0] ?? ''
+  return unique.map(b => (/<p\b/i.test(b) ? b : `<p>${b}</p>`)).join(' ')
 }
 
 const label = (raw: string) => decodeEntities(raw.replace(/<[^>]*>/g, '')).replace(/\s+/g, ' ').trim()
