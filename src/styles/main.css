@@ -11,6 +11,7 @@
   --color-cream-light: #f1eedc;
   --color-ink: #46453f;
   --color-title: #3f626d;
+  --color-link-hover: #0a2a66;
   --font-sans: "Alegreya", serif;
 }
 
@@ -18,4 +19,9 @@ body { @apply bg-slate-velv font-sans text-ink; }
 a:focus-visible, button:focus-visible { @apply outline-3 outline-offset-2 outline-amber-400; }
 /* The amber ring is for the slate areas; light ones need a dark ring to be seen */
 .on-light:focus-visible, .on-light :focus-visible { @apply outline-slate-deep; }
+/* Dark blue needs a pale patch behind it on the slate areas. Unlayered, so it beats the utility colours.
+   The flags have no text and keep their own hover. */
+a:hover:not(:has(> svg)) { @apply rounded bg-cream-light text-link-hover no-underline; }
+/* The middle column is already pale, so its links turn white like the active one */
+.item-menu a:hover { @apply bg-white md:rounded-none; }
 .page-body p + p { @apply mt-3; }

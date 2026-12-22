@@ -36,6 +36,30 @@ test('keyboard focus is dark on the light columns', async ({ page }) => {
   await expect(page.getByRole('button', { name: 'Επόμενη φωτογραφία' })).toHaveCSS('outline-color', 'rgb(59, 73, 89)')
 })
 
+test('a hovered link turns dark blue on a pale patch, without underline', async ({ page }) => {
+  await page.goto(item)
+  const link = page.getByRole('link', { name: 'Letters el' })
+  await link.hover()
+  await expect(link).toHaveCSS('color', 'rgb(10, 42, 102)')
+  await expect(link).toHaveCSS('background-color', 'rgb(241, 238, 220)')
+  await expect(link).toHaveCSS('text-decoration-line', 'none')
+})
+
+test('a hovered link in the middle column turns white, like the active one', async ({ page }) => {
+  await page.goto('/el/politismos/grammata')
+  const link = page.getByRole('link', { name: 'Writer el' })
+  await link.hover()
+  await expect(link).toHaveCSS('background-color', 'rgb(255, 255, 255)')
+  await expect(link).toHaveCSS('color', 'rgb(10, 42, 102)')
+})
+
+test('middle-column links span the whole column', async ({ page }) => {
+  await page.goto('/el/politismos/grammata')
+  const column = await page.locator('.item-menu').boundingBox()
+  const link = await page.getByRole('link', { name: 'Writer el' }).boundingBox()
+  expect([link?.x, link?.width]).toEqual([column?.x, column?.width])
+})
+
 for (const path of ['/', '/el/politismos', item]) {
   test(`${path} has no accessibility violations and no errors`, async ({ page }) => {
     const errors: string[] = []

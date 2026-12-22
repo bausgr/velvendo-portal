@@ -39,16 +39,16 @@ ${sections.map(s => html`<li><a href="/${locale}/${s.path}" ${s.current ? raw('a
 export function groupMenu(locale: Locale, groups: NavItem[]) {
   return html`<nav aria-label="${STRINGS[locale].groups}" class="bg-slate-velv px-3 py-2 md:pt-6">
 <ul class="tracking-wide text-white">
-${groups.map(g => html`<li><a href="/${locale}/${g.path}" ${g.current ? raw('aria-current="true"') : ''} class="flex min-h-11 items-center justify-end gap-3 py-1 text-right ${g.current ? 'font-bold' : 'hover:underline'}"><span>${g.title}</span>${arrow}</a></li>`)}
+${groups.map(g => html`<li><a href="/${locale}/${g.path}" ${g.current ? raw('aria-current="true"') : ''} class="flex min-h-11 items-center justify-end gap-3 py-1 text-right ${g.current && 'font-bold'}"><span>${g.title}</span>${arrow}</a></li>`)}
 </ul>
 </nav>`
 }
 
 /** The light middle column; hidden on phones when it has nothing. */
 export function itemMenu(locale: Locale, items: NavItem[]) {
-  return html`<nav aria-label="${STRINGS[locale].items}" class="on-light bg-cream-light px-1 py-2 md:pt-8 ${!items.length && 'hidden md:block'}">
+  return html`<nav aria-label="${STRINGS[locale].items}" class="item-menu on-light bg-cream-light px-1 py-2 md:px-0 md:pt-8 ${!items.length && 'hidden md:block'}">
 <ul class="flex flex-wrap gap-x-1 tracking-wide md:block">
-${items.map(i => html`<li class="border-slate-deep/40 md:border-b"><a href="/${locale}/${i.path}" ${i.current ? raw('aria-current="page"') : ''} class="flex min-h-11 items-center rounded px-2 py-2 ${i.current ? 'bg-white font-bold' : 'hover:underline'}">${i.title}</a></li>`)}
+${items.map(i => html`<li class="border-slate-deep/40 md:border-b"><a href="/${locale}/${i.path}" ${i.current ? raw('aria-current="page"') : ''} class="flex min-h-11 items-center rounded px-2 py-2 md:rounded-none md:px-3 ${i.current && 'bg-white font-bold'}">${i.title}</a></li>`)}
 </ul>
 </nav>`
 }

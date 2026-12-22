@@ -54,7 +54,7 @@ export function languagePage(logo: string | null): string {
 <h1 class="sr-only">Δήμος Βελβεντού</h1>
 <div aria-hidden="true">${wordmark(logo, true)}</div>
 <ul class="ml-auto w-fit px-4 pt-4 text-right font-bold text-white">
-${FLAGS.map(([code, name]) => html`<li><a href="/${code}/politismos" lang="${code}" class="flex min-h-11 items-center justify-end gap-3 hover:underline"><span>${name.toLocaleLowerCase(code)}</span>${arrow}</a></li>`)}
+${FLAGS.map(([code, name]) => html`<li><a href="/${code}/politismos" lang="${code}" class="flex min-h-11 items-center justify-end gap-3"><span>${name.toLocaleLowerCase(code)}</span>${arrow}</a></li>`)}
 </ul>
 </main>`
   return layout({ locale: 'el', title: 'Βελβεντό', meta: { title: 'Βελβεντό', description: 'Βελβεντό' }, body })
@@ -63,7 +63,7 @@ ${FLAGS.map(([code, name]) => html`<li><a href="/${code}/politismos" lang="${cod
 export function messagePage(locale: Locale, message: string): string {
   const body = html`<main class="mx-auto max-w-md px-4 py-16 text-center text-white">
 <h1 class="text-3xl font-medium">${message}</h1>
-<p class="mt-4"><a href="/" class="inline-flex min-h-11 items-center underline">${STRINGS[locale].back}</a></p>
+<p class="mt-4"><a href="/" class="inline-flex min-h-11 items-center px-2">${STRINGS[locale].back}</a></p>
 </main>`
   return layout({ locale, title: `${message} · Βελβεντό`, body })
 }
