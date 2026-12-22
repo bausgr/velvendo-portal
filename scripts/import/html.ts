@@ -1,0 +1,54 @@
+const ALLOWED = new Set(['p', 'br', 'strong'])
+const ENTITIES: Record<string, string> = { amp: '&', quot: '"', apos: "'", lt: '<', gt: '>', nbsp: ' ' }
+
+export function decodeEntities(text: string): string {
+  return text.replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (whole, ref: string) => {
+    if (ref[0] !== '#') return ENTITIES[ref.toLowerCase()] ?? whole
+    const hex = ref[1] === 'x' || ref[1] === 'X'
+    return String.fromCodePoint(Number.parseInt(ref.slice(hex ? 2 : 1), hex ? 16 : 10))
+  })
+}
+
+const stripComments = (html: string) => html.replace(/<!--[\s\S]*?-->/g, '')
+
+/** Reduces the old markup to bare p, br and strong. Everything it returns is safe for v-html. */
+export function cleanBody(html: string): string {
+  const out = stripComments(html)
+    .replace(/<(script|style)\b[\s\S]*?<\/\1\s*>/gi, '')
+    // Every "<" is either a whole tag (kept or dropped) or gets escaped
+    .replace(/<[^<>]*>|</g, (token) => {
+      const match = token.match(/^<(\/?)([a-z][a-z0-9]*)\b[^<>]*>$/i)
+      if (!match) return /^<[!/a-z]/i.test(token) && token.endsWith('>') ? '' : '&lt;'
+      const tag = match[2]!.toLowerCase()
+      return ALLOWED.has(tag) ? `<${match[1]}${tag}>` : ''
+    })
+    .replace(/\s+/g, ' ')
+    .trim()
+  return out.replace(/<[^>]*>|&nbsp;|\s/g, '') === '' ? '' : out
+}
+
+export function extractBody(page: string): string {
+  return stripComments(page).match(/<div class="txt">([\s\S]*?)<\/div>/i)?.[1] ?? ''
+}
+
+const label = (raw: string) => decodeEntities(raw.replace(/<[^>]*>/g, '')).replace(/\s+/g, ' ').trim()
+
+/** Menu entries of one page: the left column, then the visible middle column (including the current page). */
+export function extractMenu(page: string, selfName: string): { name: string; title: string }[] {
+  const html = stripComments(page)
+  const entries: { name: string; title: string }[] = []
+
+  const left = html.match(/<div class="submenu">([\s\S]*?)<\/div>/i)?.[1] ?? ''
+  for (const m of left.matchAll(/<span\b[^>]*>([^<]*)<\/span>\s*<a\s+href="([^"#]+)\.html"/gi)) {
+    entries.push({ name: m[2]!, title: label(m[1]!) })
+  }
+
+  for (const block of html.matchAll(/<div\b([^>]*class="subsubmenu"[^>]*)>([\s\S]*?)<\/div>/gi)) {
+    if (/display\s*:\s*none/i.test(block[1]!)) continue
+    const items = /<a\s+href="([^"#]+)\.html"[^>]*>([\s\S]*?)<\/a>|<span class="subsubmenu-selected"[^>]*>([\s\S]*?)<\/span>/gi
+    for (const m of block[2]!.matchAll(items)) {
+      entries.push(m[1] ? { name: m[1], title: label(m[2]!) } : { name: selfName, title: label(m[3]!) })
+    }
+  }
+  return entries
+}
