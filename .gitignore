@@ -19,3 +19,4 @@ dist
 public/css/
 public/js/
 src/generated/
+public/e2e/

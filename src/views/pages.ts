@@ -21,7 +21,7 @@ ${LOCALES.map(l => html`<link rel="alternate" hreflang="${l}" href="${siteUrl}/$
   const body = html`<div class="mx-auto max-w-[1000px]">
 <a href="#content" class="sr-only focus:not-sr-only focus:block focus:bg-white focus:p-3">${t.skip}</a>
 <header class="flex flex-col lg:flex-row lg:items-start">
-<a href="/" aria-label="${t.home}" class="w-full max-w-[393px] shrink-0">${wordmark(logo)}</a>
+<a href="/" class="w-full max-w-[393px] shrink-0">${wordmark(logo)}<span class="sr-only">, ${t.home}</span></a>
 <div class="min-w-0 flex-1 text-white">
 ${languageSwitcher(locale, path)}
 ${sectionNav(locale, view.sections)}
