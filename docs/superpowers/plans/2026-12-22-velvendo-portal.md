@@ -4,9 +4,9 @@
 
 **Goal:** A public, four-language Nuxt version of the 2007 Velvento guide, faithful to its look, with all content in PostgreSQL.
 
-**Architecture:** A re-runnable script parses the legacy folder into one content tree in PostgreSQL. A read-only Nuxt app renders that tree. Photos sit on local disk in development and in Vercel Blob when deployed.
+**Architecture:** A re-runnable script parses the legacy folder into one content tree in PostgreSQL. A read-only Express app renders that tree as HTML. Photos sit on local disk in development and in Vercel Blob when deployed.
 
-**Tech Stack:** Nuxt 4, Vue 3, TypeScript strict, Tailwind CSS v4, `@nuxtjs/i18n`, Prisma 7 (`@prisma/adapter-pg`), Zod, nuxt-security, `@vercel/blob`, Vitest, Playwright. Copy the setup patterns (including the Prisma `__dirname` patch) from `C:\Claude Code\Aiani-portal`.
+**Tech Stack:** Express 5, TypeScript strict (NodeNext, as in `Admin Panel Sample`), Tailwind CSS v4, Prisma 7 (`@prisma/adapter-pg`), Zod, helmet, express-rate-limit, `@vercel/blob`, Vitest, Supertest, Playwright. **No Vue or Nuxt** (Chris, 2026-12-22).
 
 **Spec:** `docs/superpowers/specs/2026-12-22-velvendo-portal-design.md`
 
@@ -14,7 +14,7 @@
 
 - Project: `C:\Claude Code\Velvendo-portal`. Legacy folder `C:\Claude Code\Velvendo` is only read.
 - Node `22.x` in `engines` and `.nvmrc` (Chris's choice; Node 22 reaches end of life in April 2027); commit `package-lock.json`.
-- Fonts: Alegreya everywhere (titles, body, links and controls), with the Greek subset, via `@nuxt/fonts`. The logo wordmark is live text beside the town photo.
+- Fonts: Alegreya everywhere (titles, body, links and controls), with the Greek subset, from Google Fonts. The logo wordmark is live text beside the town photo.
 - The header language switcher shows inline SVG flags (el, UK for en, fr, de), each with the language name as its accessible label.
 - To show Chris a page, open it in Chrome with `Start-Process chrome`, not in the in-app browser pane.
 - Locales `el`, `en`, `fr`, `de`; legacy folder `gr` is `el`.
@@ -22,7 +22,7 @@
 - Photos are shown at true size or smaller.
 - WCAG 2.2 AA. No `v-html` except the importer-sanitized body.
 - Never read `.env*` (except `.env.example`). Chris maintains `.env` and `.env.test`.
-- No Redis. In-memory rate limit. CSRF off (no state-changing routes).
+- No Redis. In-memory rate limit. No CSRF (no state-changing routes).
 - Commits, pushes, `prisma migrate` and deploys need Chris's approval. Feature branch: `feature/portal`.
 
 ## Review Focus
@@ -156,33 +156,21 @@ Upsert pages by `legacyName` and images by `fileName`; replace each page's `Page
 - [ ] Failing tests: `returns menus with the current entry marked`, `falls back to Greek when the English body is empty`, `returns null for a hidden page`, `unknown locale is 404`, `path with ".." is 404`.
 - [ ] Implement, pass, commit.
 
-### Task 7: Pages and components
+Tasks 1 to 6 are done. They named `server/` and `shared/`; both now live under `src/`. Task 6's Nuxt route is replaced by Task 7.
 
-**Files:** Create `app/pages/index.vue` (language choice), `app/pages/[section]/[[group]]/[[item]].vue` or a catch-all `[...slug].vue`, `app/components/SectionNav.vue`, `SubMenu.vue`, `PhotoViewer.vue`, `app/assets/css/main.css`, `i18n/locales/{el,en,fr,de}.json`, `public/icons/`. Test `tests/unit/photo-viewer.test.ts`.
+### Task 7: Express server, views and photo arrows
 
-**Consumes:** `PageView`, the approved mockups. Use the `vue-development:vue-development` skill.
+**Files:** `src/server.ts`, `src/create-app.ts`, `src/views/`, `src/i18n.ts`, `src/client/photos.ts`, `src/styles/main.css`.
 
-**Produces:** `PhotoViewer` props `{ images: PageView['images']; alt: string }`.
-
-i18n `strategy: 'prefix'`, `detectBrowserLanguage: false`; `/` is not redirected (it is the language choice).
-
-- [ ] Failing tests: `next wraps from the last photo to the first`, `previous wraps from the first to the last`, `shows no arrows for one photo`, `renders nothing for no photos`.
-- [ ] Implement the components; arrows are buttons with translated labels.
-- [ ] Pass, compare screenshots with the mockups at 375 and 1280 px, commit.
+- `createApp(): express.Express`; `/` is the language choice, `/<locale>` redirects to `/`, `/<locale>/<path>` is a page, anything else is a translated 404.
+- Views use an `html` tagged template that escapes every value; only the importer-cleaned body and fixed icons pass through `raw()`.
+- Without JavaScript the first photo shows and the arrows stay hidden.
+- [ ] Failing tests first (escaping, routes, photo arrows), implement, pass, compare with the mockups, commit.
 
 ### Task 8: SEO, security and end-to-end tests
 
-**Files:** Create `server/routes/sitemap.xml.ts`, `robots.txt.ts`, `playwright.config.ts`, `tests/e2e/public.spec.ts`, `a11y.spec.ts`, `seed.ts`. Modify `nuxt.config.ts`.
-
-Security: nuxt-security with `csrf: false`, rate limiter 150 requests per 5 minutes (`lruCache`), `img-src` adds `https://*.public.blob.vercel-storage.com`. Per-locale titles, `hreflang` and canonical from `SITE_URL`; the sitemap lists visible pages only.
-
-- [ ] Failing e2e tests: `pick a language and reach an item page`, `switching language keeps the page`, `hidden page is 404`, `sitemap omits hidden pages`, `axe finds no violations` (language, section and item pages), `no horizontal scroll at 375 px`.
-- [ ] Implement, pass, commit.
+helmet (`script-src 'self'`, Google Fonts, Blob images), 150 requests per 5 minutes, `/sitemap.xml` of visible pages, `/robots.txt`, canonical and `hreflang` from `SITE_URL`. Playwright: pick a language and reach an item page, switching language keeps the page, hidden page is 404, no axe violations, no horizontal scroll at 375 px.
 
 ### Task 9: Verify, review, document
 
-**Files:** Create `README.md`, `docs/DEPLOY.md` (database setup, migrate, `import --blob`, variables). Modify `CLAUDE.md` (commands, the CSRF and rate-limit deviations).
-
-- [ ] Subagent (haiku): typecheck, lint, tests, build; `npm audit`.
-- [ ] `security-reviewer` and `qa-agent` in parallel; report to Chris; fix only what he approves.
-- [ ] Commit, push and open a pull request (ask first). Vercel setup follows with the `vercel-deploy` skill as a separate step.
+`README.md`, `docs/DEPLOY.md`, project `CLAUDE.md` (commands, no Vue, the CSRF and rate-limit deviations). Subagent (haiku) runs typecheck, lint, tests, build and `npm audit`; then `security-reviewer` and `qa-agent` in parallel; fix only what Chris approves; push and open a pull request.

@@ -20,7 +20,7 @@ Rebuild the 2007 CD/kiosk guide to Velvento as a public website in the current s
 
 ## Stack and location
 
-Nuxt 4, Vue 3, TypeScript strict, Tailwind CSS v4, `@nuxtjs/i18n`, Prisma 7, Zod, nuxt-security, Vitest, Playwright, on Vercel. Same shape as `Aiani-portal`.
+Changed by Chris on 2026-12-22, replacing Nuxt and Vue: **no Vue**. Express 5 and plain TypeScript (strict), server-rendered HTML from template functions that escape by default, one small browser script for the photo arrows, Tailwind CSS v4, Prisma 7, Zod, helmet, express-rate-limit, Vitest, Supertest, Playwright, on Vercel. Fonts: Alegreya from Google Fonts.
 
 New project in `C:\Claude Code\Velvendo-portal` with its own public GitHub repository. The legacy folder is only read. This document moves to the new project.
 
@@ -65,13 +65,13 @@ Never committed. Locally the import copies them to a gitignored folder and store
 
 ## Server and hosting
 
-- Read-only server routes, input checked with Zod. Pages are cached and refreshed periodically, so content changes appear without a redeploy.
+- Read-only routes, input checked with Zod. Pages carry `Cache-Control: s-maxage=3600`, so Vercel's CDN caches them and content changes appear without a redeploy.
 - Pooled database connection at runtime, direct for migrations. Preview and Production have separate databases. Chris runs migrations and imports there.
 
 ## My calls, please check
 
-- **Rate limit:** nuxt-security's in-memory limiter, no Redis. Accepted risk: each Vercel instance counts separately.
-- **CSRF protection off:** the site has no request that changes anything. This departs from your global rule and will be recorded in the project's CLAUDE.md.
+- **Rate limit:** in memory, no Redis. Accepted risk: each Vercel instance counts separately.
+- **No CSRF protection:** the site has no request that changes anything. This departs from the global rule and is recorded in the project's CLAUDE.md.
 - **Repository content:** no photos or texts are committed, only code and the redrawn icons. Tests use invented content.
 
 ## Left to the builder
