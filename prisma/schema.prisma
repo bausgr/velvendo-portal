@@ -1,0 +1,53 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Page {
+  id           String            @id @default(cuid())
+  parentId     String?
+  parent       Page?             @relation("PageTree", fields: [parentId], references: [id], onDelete: Cascade)
+  children     Page[]            @relation("PageTree")
+  slug         String
+  sortOrder    Int               @default(0)
+  isVisible    Boolean           @default(false)
+  /// File name of the old page, without ".html"; the import matches on it
+  legacyName   String            @unique
+  translations PageTranslation[]
+  images       PageImage[]
+
+  @@unique([parentId, slug])
+}
+
+model PageTranslation {
+  pageId String
+  page   Page   @relation(fields: [pageId], references: [id], onDelete: Cascade)
+  locale String
+  title  String
+  body   String @default("")
+
+  @@id([pageId, locale])
+}
+
+model Image {
+  id       String      @id @default(cuid())
+  fileName String      @unique
+  url      String
+  width    Int
+  height   Int
+  pages    PageImage[]
+}
+
+model PageImage {
+  pageId   String
+  page     Page   @relation(fields: [pageId], references: [id], onDelete: Cascade)
+  imageId  String
+  image    Image  @relation(fields: [imageId], references: [id], onDelete: Cascade)
+  position Int
+
+  @@id([pageId, imageId])
+}
