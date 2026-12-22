@@ -4,6 +4,7 @@ import { LOCALES, type Locale } from '../shared/locales.js'
 import type { PageView } from '../shared/types.js'
 import { html, raw } from './html.js'
 import { layout } from './layout.js'
+import { describe } from './meta.js'
 import { arrow, groupMenu, itemMenu, languageSwitcher, photoViewer, sectionNav, wordmark } from './parts.js'
 
 export function contentPage(view: PageView, ctx: { locale: Locale; path: string; logo: string | null; siteUrl: string }): string {
@@ -44,7 +45,8 @@ ${!isSection && html`<p aria-hidden="true" class="hidden w-16 shrink-0 pt-10 tex
 </div>
 <script type="module" src="/js/photos.js"></script>`
 
-  return layout({ locale, title: `${view.title} · Βελβεντό`, head, body })
+  const meta = { title: view.title, description: describe(view.body, view.title) }
+  return layout({ locale, title: `${view.title} · Βελβεντό`, meta, head, body })
 }
 
 export function languagePage(logo: string | null): string {
@@ -55,7 +57,7 @@ export function languagePage(logo: string | null): string {
 ${FLAGS.map(([code, name]) => html`<li><a href="/${code}/politismos" lang="${code}" class="flex min-h-11 items-center justify-end gap-3 hover:underline"><span>${name.toLocaleLowerCase(code)}</span>${arrow}</a></li>`)}
 </ul>
 </main>`
-  return layout({ locale: 'el', title: 'Βελβεντό', body })
+  return layout({ locale: 'el', title: 'Βελβεντό', meta: { title: 'Βελβεντό', description: 'Βελβεντό' }, body })
 }
 
 export function messagePage(locale: Locale, message: string): string {

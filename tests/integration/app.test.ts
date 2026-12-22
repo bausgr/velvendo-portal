@@ -45,6 +45,14 @@ describe('pages', () => {
     expect(res.headers['cache-control']).toBe('public, max-age=0, s-maxage=3600')
   })
 
+  it('describes each page to search engines with its title and text', async () => {
+    const res = await get('/el/fisi/faraggi/katarraktes')
+    expect(res.text).toContain('<meta name="description" content="water">')
+    expect(res.text).toContain('<meta property="og:title" content="Falls &lt;&quot;&amp;&gt;">')
+    expect(res.text).toContain('<meta property="og:description" content="water">')
+    expect((await get('/el/fisi')).text).toContain('<meta name="description" content="Φύση">')
+  })
+
   it('keeps the page when switching language and marks the address for search engines', async () => {
     const res = await get('/en/fisi/faraggi')
     expect(res.text).toContain('href="/de/fisi/faraggi"')
