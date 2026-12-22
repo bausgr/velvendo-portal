@@ -20,6 +20,7 @@ ${doc.head}
 </head>
 <body class="${doc.bodyClass}">
 ${doc.body}
+<footer class="px-4 py-4 text-center text-sm text-white">© 2026 by Chris Vasdaris</footer>
 </body>
 </html>`.value
 }

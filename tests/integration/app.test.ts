@@ -59,6 +59,10 @@ describe('pages', () => {
     expect((await get('/el/fisi')).text).toContain('src="/photos/banner.gif" width="589" height="666" alt="Φύση"')
   })
 
+  it.each(['/', '/el/fisi', '/el/nope'])('signs %s with the copyright line', async (path) => {
+    expect((await get(path)).text).toContain('© 2026 by Chris Vasdaris</footer>')
+  })
+
   it('keeps the page when switching language and marks the address for search engines', async () => {
     const res = await get('/en/fisi/faraggi')
     expect(res.text).toContain('href="/de/fisi/faraggi"')
