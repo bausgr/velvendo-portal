@@ -60,6 +60,6 @@ Both test commands empty and refill the test database. The browser tests need th
 | `tests/` | unit, integration and browser tests |
 | `docs/` | deployment steps (`DEPLOY.md`), design and plan (`superpowers/`) |
 
-Nothing is deployed yet; see `docs/DEPLOY.md`.
+Live at https://velvendo-portal.vercel.app. See `docs/DEPLOY.md` for how it is deployed and updated.
 
 © 2026 by Chris Vasdaris

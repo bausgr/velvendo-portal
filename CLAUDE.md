@@ -38,5 +38,7 @@ routes `/<locale>/<slug>/...`. A missing translation falls back to Greek. UI str
   on the start and error pages (`footer: false` turns that one off).
 - Tests empty the database the client connects to; `assertTestDatabase` requires a `_test` name.
 - `src/server.ts` must stay the only Vercel entry candidate that imports express.
+- Files generated during the build (`public/css`, `public/js`) reach Vercel only through
+  `includeFiles` in `vercel.json`. Committed files such as `public/img` are served as usual.
 - Import helmet's named middlewares, never its default export.
 - The repository is public: no photos or texts from the old site, including in tests.
