@@ -39,8 +39,12 @@ export function extractMenu(page: string, selfName: string): { name: string; tit
   const entries: { name: string; title: string }[] = []
 
   const left = html.match(/<div class="submenu">([\s\S]*?)<\/div>/i)?.[1] ?? ''
-  for (const m of left.matchAll(/<span\b[^>]*>([^<]*)<\/span>\s*<a\s+href="([^"#]+)\.html"/gi)) {
-    entries.push({ name: m[2]!, title: label(m[1]!) })
+  // A label is whatever text precedes its arrow link, with or without a <span>
+  let end = 0
+  for (const m of left.matchAll(/<a\s+href="([^"#]+)\.html"[^>]*>[\s\S]*?<\/a>/gi)) {
+    const title = label(left.slice(end, m.index).replace(/<br\s*\/?>/gi, ' '))
+    end = m.index + m[0].length
+    if (title) entries.push({ name: m[1]!, title })
   }
 
   for (const block of html.matchAll(/<div\b([^>]*class="subsubmenu"[^>]*)>([\s\S]*?)<\/div>/gi)) {

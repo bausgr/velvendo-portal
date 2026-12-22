@@ -25,6 +25,12 @@ describe('extractMenu', () => {
     <span class="subsubmenu-selected" >Me </span>
   </div></td>`
 
+  it('reads left labels that are not in a span, and drops empty links', () => {
+    const left = `<div class="submenu">first<a href="s-a.html"><img src="a.gif"></a><p>Second <br />
+      part<a href="s-b.html"><img src="a.gif"></a><a href="s-c.html" ></a></p></div>`
+    expect(extractMenu(left, 's')).toEqual([{ name: 's-a', title: 'first' }, { name: 's-b', title: 'Second part' }])
+  })
+
   it('lists left and middle entries in order, with the current page', () => {
     expect(extractMenu(page, 's-one-b')).toEqual([
       { name: 's-one', title: 'Group "one"' },
