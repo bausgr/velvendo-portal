@@ -1,0 +1,20 @@
+node_modules
+dist
+.nuxt
+.output
+.env
+.env.*
+!.env.example
+.vercel
+generated
+public/photos/
+design/mockups/
+import-report.md
+.data
+.superpowers/
+.playwright-mcp/
+playwright-report/
+test-results/
+*.log
+# mockup generator holds texts from the old site
+design/
