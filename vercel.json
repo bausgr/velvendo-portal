@@ -1,5 +1,5 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "express",
-  "functions": { "src/server.ts": { "includeFiles": "src/generated/**" } }
+  "functions": { "src/server.ts": { "includeFiles": "{src/generated/**,public/{css,js}/**}" } }
 }
