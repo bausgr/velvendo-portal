@@ -1,9 +1,11 @@
 import { html, type Safe } from './html.js'
 import type { Locale } from '../shared/locales.js'
 
+export const COPYRIGHT = '© 2026 by Chris Vasdaris'
+
 const FONT = 'https://fonts.googleapis.com/css2?family=Alegreya:wght@400;500;700&display=swap'
 
-export function layout(doc: { locale: Locale; title: string; meta?: { title: string; description: string }; head?: Safe; body: Safe; bodyClass?: string }): string {
+export function layout(doc: { locale: Locale; title: string; meta?: { title: string; description: string }; head?: Safe; body: Safe; bodyClass?: string; footer?: boolean }): string {
   return '<!doctype html>\n' + html`<html lang="${doc.locale}">
 <head>
 <meta charset="utf-8">
@@ -20,7 +22,7 @@ ${doc.head}
 </head>
 <body class="${doc.bodyClass}">
 ${doc.body}
-<footer class="px-4 py-4 text-center text-sm text-white">© 2026 by Chris Vasdaris</footer>
+${doc.footer !== false && html`<footer class="px-4 py-4 text-center text-sm text-white">${COPYRIGHT}</footer>`}
 </body>
 </html>`.value
 }

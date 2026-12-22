@@ -4,6 +4,7 @@ import { STRINGS } from '../i18n.js'
 import type { Locale } from '../shared/locales.js'
 import type { NavItem, PageImageView } from '../shared/types.js'
 import { html, raw } from './html.js'
+import { COPYRIGHT } from './layout.js'
 
 export const arrow = raw('<span class="flex size-6 shrink-0 items-center justify-center rounded-full border border-white/60" aria-hidden="true">▸</span>')
 
@@ -37,11 +38,14 @@ ${sections.map(s => html`<li><a href="/${locale}/${s.path}" ${s.current ? raw('a
 
 /** The dark left column. */
 export function groupMenu(locale: Locale, groups: NavItem[]) {
-  return html`<nav aria-label="${STRINGS[locale].groups}" class="bg-slate-velv px-3 py-2 md:pt-6">
+  return html`<div class="flex flex-col bg-slate-velv px-3 pt-2 md:pt-6">
+<nav aria-label="${STRINGS[locale].groups}">
 <ul class="tracking-wide text-white">
 ${groups.map(g => html`<li><a href="/${locale}/${g.path}" ${g.current ? raw('aria-current="true"') : ''} class="flex min-h-11 items-center justify-end gap-3 py-1 text-right ${g.current && 'font-bold'}"><span>${g.title}</span>${arrow}</a></li>`)}
 </ul>
-</nav>`
+</nav>
+<footer class="mt-auto pt-6 text-right text-sm text-white">${COPYRIGHT}</footer>
+</div>`
 }
 
 /** The light middle column; hidden on phones when it has nothing. */

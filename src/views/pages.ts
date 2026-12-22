@@ -19,7 +19,7 @@ export function contentPage(view: PageView, ctx: { locale: Locale; path: string;
 ${LOCALES.map(l => html`<link rel="alternate" hreflang="${l}" href="${siteUrl}/${l}/${path}">`)}`
     : undefined
 
-  const body = html`<div class="mx-auto max-w-[1000px]">
+  const body = html`<div class="mx-auto flex min-h-dvh max-w-[1000px] flex-col">
 <a href="#content" class="sr-only focus:not-sr-only focus:block focus:bg-white focus:p-3 on-light">${t.skip}</a>
 <header class="flex flex-col lg:flex-row lg:items-start">
 <a href="/" class="w-full max-w-[393px] shrink-0">${wordmark(logo)}<span class="sr-only">, ${t.home}</span></a>
@@ -28,7 +28,7 @@ ${languageSwitcher(locale, path)}
 ${sectionNav(locale, view.sections)}
 </div>
 </header>
-<div class="md:grid md:grid-cols-[200px_150px_minmax(0,1fr)] lg:grid-cols-[254px_150px_minmax(0,1fr)]">
+<div class="flex-1 md:grid md:grid-cols-[200px_150px_minmax(0,1fr)] lg:grid-cols-[254px_150px_minmax(0,1fr)]">
 ${groupMenu(locale, view.groups)}
 ${itemMenu(locale, view.items)}
 <main id="content" class="on-light flex min-h-[666px] bg-cream">
@@ -46,7 +46,7 @@ ${!isSection && html`<p aria-hidden="true" class="hidden w-16 shrink-0 pt-10 tex
 <script type="module" src="/js/photos.js"></script>`
 
   const meta = { title: view.title, description: describe(view.body, view.title) }
-  return layout({ locale, title: `${view.title} · Βελβεντό`, meta, head, body })
+  return layout({ locale, title: `${view.title} · Βελβεντό`, meta, head, body, footer: false })
 }
 
 export function languagePage(logo: string | null): string {

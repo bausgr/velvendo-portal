@@ -63,6 +63,12 @@ describe('pages', () => {
     expect((await get(path)).text).toContain('© 2026 by Chris Vasdaris</footer>')
   })
 
+  it('puts the copyright line once, under the left menu', async () => {
+    const { text } = await get('/el/fisi/faraggi')
+    expect(text.match(/©/g)).toHaveLength(1)
+    expect(text.indexOf('©')).toBeLessThan(text.indexOf('<main'))
+  })
+
   it('keeps the page when switching language and marks the address for search engines', async () => {
     const res = await get('/en/fisi/faraggi')
     expect(res.text).toContain('href="/de/fisi/faraggi"')
