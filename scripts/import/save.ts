@@ -64,7 +64,7 @@ export async function saveSite(site: LegacySite, root: string, store: Store): Pr
       }
       await tx.pageImage.createMany({ data: page.images.map((file, position) => ({ pageId: row.id, imageId: imageIds.get(file)!, position })) })
     }
-  }, { timeout: 120_000 })
+  }, { timeout: 600_000 })
 
   return { pages: site.pages.length, images: photos.length, hidden: site.pages.filter(p => !p.visible).map(p => p.name) }
 }

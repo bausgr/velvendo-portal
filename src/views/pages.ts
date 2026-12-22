@@ -5,7 +5,7 @@ import type { PageView } from '../shared/types.js'
 import { html, raw } from './html.js'
 import { layout } from './layout.js'
 import { describe } from './meta.js'
-import { arrow, groupMenu, itemMenu, languageSwitcher, photoViewer, sectionNav, wordmark } from './parts.js'
+import { groupMenu, itemMenu, languageSwitcher, photoViewer, sectionNav, wordmark } from './parts.js'
 
 export function contentPage(view: PageView, ctx: { locale: Locale; path: string; logo: string | null; siteUrl: string }): string {
   const { locale, path, logo, siteUrl } = ctx
@@ -50,14 +50,14 @@ ${!isSection && html`<p aria-hidden="true" class="hidden w-16 shrink-0 pt-10 tex
 }
 
 export function languagePage(logo: string | null): string {
-  const body = html`<main class="mx-auto w-full max-w-[943px] pt-4 lg:pt-10">
+  const body = html`<main class="mx-auto w-full max-w-[943px] flex-1 pt-4 lg:pt-10">
 <h1 class="sr-only">Δήμος Βελβεντού</h1>
 <div aria-hidden="true">${wordmark(logo, true)}</div>
-<ul class="ml-auto w-fit px-4 pt-4 text-right font-bold text-white">
-${FLAGS.map(([code, name]) => html`<li><a href="/${code}/politismos" lang="${code}" class="flex min-h-11 items-center justify-end gap-3"><span>${name.toLocaleLowerCase(code)}</span>${arrow}</a></li>`)}
+<ul class="flex justify-center gap-2 px-2 pt-6">
+${FLAGS.map(([code, name, viewBox, art]) => html`<li><a href="/${code}/politismos" lang="${code}" title="${name}" aria-label="${name}" class="inline-flex h-12 w-16 items-center justify-center rounded hover:bg-slate-deep"><svg viewBox="${viewBox}" preserveAspectRatio="xMidYMid slice" class="h-8 w-12 rounded-[3px] outline-1 outline-white/60" aria-hidden="true">${raw(art)}</svg></a></li>`)}
 </ul>
 </main>`
-  return layout({ locale: 'el', title: 'Βελβεντό', meta: { title: 'Βελβεντό', description: 'Βελβεντό' }, body })
+  return layout({ locale: 'el', title: 'Βελβεντό', meta: { title: 'Βελβεντό', description: 'Βελβεντό' }, body, bodyClass: 'home-bg flex min-h-dvh flex-col' })
 }
 
 export function messagePage(locale: Locale, message: string): string {
