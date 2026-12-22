@@ -1,6 +1,6 @@
 import express, { type ErrorRequestHandler, type Response } from 'express'
 import { rateLimit } from 'express-rate-limit'
-import helmet from 'helmet'
+import { securityHeaders } from './security.js'
 import { STRINGS } from './i18n.js'
 import { getLogoUrl, getPage, listPaths } from './services/content.js'
 import { LOCALES, type Locale } from './shared/locales.js'
@@ -15,21 +15,10 @@ const isLocale = (value: string): value is Locale => (LOCALES as readonly string
 export function createApp({ siteUrl = process.env.SITE_URL ?? '' } = {}) {
   const site = siteUrl.replace(/\/+$/, '')
   const app = express()
-  // One proxy (Vercel) in front, so the rate limiter sees the visitor's address
-  app.set('trust proxy', 1)
+  // On Vercel one proxy is in front; elsewhere a forwarded address could be forged to dodge the limit
+  if (process.env.VERCEL) app.set('trust proxy', 1)
 
-  app.use(helmet({
-    contentSecurityPolicy: {
-      directives: {
-        'script-src': ["'self'"],
-        'style-src': ["'self'", "'unsafe-inline'", 'https://fonts.googleapis.com'],
-        'font-src': ["'self'", 'https://fonts.gstatic.com'],
-        'img-src': ["'self'", 'data:', 'https://*.public.blob.vercel-storage.com'],
-        // Would break plain http on a developer's machine
-        'upgrade-insecure-requests': process.env.NODE_ENV === 'production' ? [] : null,
-      },
-    },
-  }))
+  app.use(...securityHeaders())
   // Before the limiter: a page's assets must not use up a visitor's allowance
   app.use(express.static('public'))
   // In memory by decision: every server instance counts on its own
